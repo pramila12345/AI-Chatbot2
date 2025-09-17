@@ -1,0 +1,43 @@
+import streamlit as st
+
+# Simulated LLM extraction function
+def extract_claim_info(text):
+    # In a real system, use an LLM or NLP model here
+    # For demo, extract dummy info
+    return {
+        "claimant_name": "John Doe",
+        "policy_number": "ABC123",
+        "claim_amount": 5000,
+        "incident_description": "Car accident"
+    }
+
+# Rule-based validation function
+def validate_claim(info):
+    # Example rules
+    if info["claim_amount"] > 10000:
+        return "Rejected: Claim amount exceeds limit."
+    if not info["policy_number"]:
+        return "Rejected: Policy number missing."
+    # Add more rules as needed
+    return "Approved"
+
+# Streamlit UI
+st.title("AI-Powered Insurance Claim Processing")
+
+uploaded_file = st.file_uploader("Upload claim document", type=["txt"])
+manual_input = st.text_area("Or paste claim details here")
+
+if st.button("Process Claim"):
+    if uploaded_file:
+        text = uploaded_file.read().decode("utf-8")
+    elif manual_input:
+        text = manual_input
+    else:
+        st.warning("Please upload a document or enter claim details.")
+        st.stop()
+
+    claim_info = extract_claim_info(text)
+    st.write("Extracted Information:", claim_info)
+
+    decision = validate_claim(claim_info)
+    st.success(f"Claim Decision: {decision}")
